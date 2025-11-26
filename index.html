@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تنظيم افكار عللى صيغة-json</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1724;
+            /* dark navy */
+            --card: #0b1320;
+            --muted: #9aa4b2;
+            --accent: #7c3aed;
+            /* purple */
+            --glass: rgba(255, 255, 255, 0.04);
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: linear-gradient(180deg, var(--bg), #071022);
+            color: #e6eef8
+        }
+
+        .app {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        button {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        button.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06)
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 18px;
+            margin-top: 18px
+        }
+
+        /* left panel */
+        .side {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 14px;
+            border-radius: 12px;
+            min-height: 60vh
+        }
+
+        .panel h3 {
+            margin: 0 0 8px 0
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+
+        input[type=text],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: transparent;
+            color: inherit
+        }
+
+        textarea {
+            min-height: 80px
+        }
+
+        .color-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .swatch {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #fff
+        }
+
+        /* board */
+        .board {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+            padding: 14px;
+            border-radius: 12px;
+            min-height: 60vh;
+            overflow: auto
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .card {
+            width: 220px;
+            border-radius: 12px;
+            background: var(--card);
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: grab
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .card h4 {
+            margin: 8px 0 4px 0;
+            font-size: 14px
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .card .meta {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-top: 8px
+        }
+
+        .chip {
+            padding: 6px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        /* floating */
+        .top-actions {
+            display: flex;
+            gap: 8px
+        }
+
+        .search {
+            padding: 8px;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--muted)
+        }
+
+        footer {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        @media (max-width:880px) {
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            .side {
+                order: 2
+            }
+        }
+
+        .h10 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--muted);
+            color: #337408;
+
+        }
+
+        .h19 {
+            color: #f97316;
+            background-color: aquamarine;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <div>
+                <h1>افكارك هنا نظمها </h1>
+                <div style="color:var(--muted);font-size:13px;margin-top:6px">احفظ، جرّب ألوان، أضف صور وملاحظات — كل
+                    شيء محفوظ محليًا</div>
+            </div>
+            <div class="controls">
+                <input id="search" class="search" placeholder="ابحث في الأفكار أو الوسم" />
+                <div class="top-actions">
+                    <button id="export">تصدير JSON</button>
+                    <button id="import" class="ghost">استيراد</button>
+                    <button id="clear" class="ghost">مسح اللوحة</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main">
+            <aside class="side panel">
+                <h3>أضف فكرة جديدة</h3>
+                <label>العنوان</label>
+                <input id="title" type="text" placeholder="مثال: غرفة جلوس مودرن" />
+                <label>رابط الصورة (أو ارفع ملف)</label>
+                <input id="imgUrl" type="text" placeholder="https://..." />
+                <input id="imgFile" type="file" accept="image/*" style="margin-top:8px" />
+                <label>ملاحظات</label>
+                <textarea id="note" placeholder="ملاحظات عن الخامات، اللون، الانطباع..."></textarea>
+                <label>وسم (tags) — اجعلها مفصولة بcoma</label>
+                <input id="tags" type="text" placeholder="مودرن, خشب, أزرق" />
+                <label>لوحة ألوان سريعة</label>
+                <div class="color-row" id="palette">
+                    <div class="swatch" data-color="#0f1724" style="background:#0f1724"> </div>
+                    <div class="swatch" data-color="#7c3aed" style="background:#7c3aed"> </div>
+                    <div class="swatch" data-color="#06b6d4" style="background:#06b6d4"> </div>
+                    <div class="swatch" data-color="#f97316" style="background:#f97316"> </div>
+                    <div class="swatch" data-color="#111827" style="background:#111827"> </div>
+                </div>
+                <div style="margin-top:10px;display:flex;gap:8px">
+                    <button id="add">أضف إلى اللوحة</button>
+                    <button id="addColor" class="ghost">أضف لون مخصص</button>
+                </div>
+                <div style="margin-top:12px;color:var(--muted);font-size:13px">إجمالي الأفكار: <span id="count">0</span>
+                </div>
+            </aside>
+
+            <section class="board">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                    <h3 style="margin:0">لوحتي</h3>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <button id="sortTags" class="ghost">فرز حسب الوسم</button>
+                        <button id="addSample">أضف عينات جاهزة</button>
+                    </div>
+                </div>
+
+                <div class="grid" id="grid" ondragover="event.preventDefault()"></div>
+                <footer>يمكن سحب البطاقات وإفلاتها لترتيبها. الحفظ تلقائيًا في المتصفح.</footer>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Simple moodboard app (RTL Arabic)
+        const storageKey = 'moodboard-v1-ar';
+        let items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+        const grid = document.getElementById('grid');
+        const countEl = document.getElementById('count');
+        const title = document.getElementById('title');
+        const imgUrl = document.getElementById('imgUrl');
+        const imgFile = document.getElementById('imgFile');
+        const note = document.getElementById('note');
+        const tags = document.getElementById('tags');
+        const palette = document.getElementById('palette');
+
+        function render() {
+            grid.innerHTML = '';
+            items.forEach((it, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.draggable = true;
+                card.dataset.index = idx;
+
+                // drag events
+                card.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', idx); card.style.opacity = '0.5' })
+                card.addEventListener('dragend', e => { card.style.opacity = '1' })
+                card.addEventListener('dragover', e => e.preventDefault())
+                card.addEventListener('drop', e => {
+                    e.preventDefault();
+                    const from = parseInt(e.dataTransfer.getData('text/plain'));
+                    const to = parseInt(card.dataset.index);
+                    if (!isNaN(from) && !isNaN(to)) {
+                        const item = items.splice(from, 1)[0];
+                        items.splice(to, 0, item);
+                        save(); render();
+                    }
+                })
+
+                card.innerHTML = `
+          <div style="position:relative">
+            <img src="${it.image || ''}" onerror="this.style.display='none'" />
+          </div>
+          <h4>${escapeHtml(it.title || 'بدون عنوان')}</h4>
+          <p>${escapeHtml(it.note || '')}</p>
+          <div class="meta">
+            <div class="chip">${(it.tags || []).slice(0, 2).join('، ')}</div>
+            <div style="flex:1"></div>
+            <button class="ghost" style="padding:6px;border-radius:8px" data-action="edit" data-idx="${idx}">تعديل</button>
+            <button class="ghost" style="padding:6px;border-radius:8px" data-action="del" data-idx="${idx}">حذف</button>
+          </div>
+        `;
+                grid.appendChild(card);
+            });
+            countEl.textContent = items.length;
+        }
+
+        function save() {
+            localStorage.setItem(storageKey, JSON.stringify(items));
+        }
+
+        function escapeHtml(s = '') { return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') }
+
+        document.getElementById('add').addEventListener('click', async () => {
+            let image = imgUrl.value.trim();
+            if (!image && imgFile.files.length) {
+                // read file
+                image = await new Promise(res => {
+                    const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(imgFile.files[0]);
+                })
+            }
+            const it = { title: title.value.trim(), image: image || '', note: note.value.trim(), tags: tags.value.split(',').map(t => t.trim()).filter(Boolean) };
+            items.unshift(it);
+            title.value = ''; imgUrl.value = ''; imgFile.value = ''; note.value = ''; tags.value = '';
+            save(); render();
+        })
+
+        // delete / edit
+        grid.addEventListener('click', e => {
+            const btn = e.target.closest('button'); if (!btn) return;
+            const action = btn.dataset.action; const idx = Number(btn.dataset.idx);
+            if (action === 'del') { items.splice(idx, 1); save(); render(); }
+            if (action === 'edit') {
+                const it = items[idx];
+                title.value = it.title; imgUrl.value = it.image; note.value = it.note; tags.value = (it.tags || []).join(', ');
+                // remove original and allow re-add
+                items.splice(idx, 1); save(); render();
+            }
+        })
+
+        // palette quick add color
+        palette.addEventListener('click', e => {
+            const sw = e.target.closest('.swatch'); if (!sw) return;
+            const c = sw.dataset.color;
+            const it = { title: 'لوحة ألوان', image: '', note: '', tags: ['لون'], color: c };
+            items.unshift(it); save(); render();
+        })
+
+        document.getElementById('addColor').addEventListener('click', () => {
+            const color = prompt('أدخل كود اللون (مثال: #aabbcc)');
+            if (!color) return; const it = { title: 'لون مخصص', image: '', note: '', tags: ['لون'], color }
+            items.unshift(it); save(); render();
+        })
+
+        // search
+        document.getElementById('search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            const cards = grid.querySelectorAll('.card');
+            cards.forEach((c, idx) => {
+                const it = items[idx];
+                const text = (it.title + ' ' + (it.tags || []).join(' ') + ' ' + (it.note || '')).toLowerCase();
+                c.style.display = text.includes(q) ? '' : 'none';
+            })
+        })
+
+        // export / import / clear
+        document.getElementById('export').addEventListener('click', () => {
+            const data = JSON.stringify(items, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'moodboard.json'; a.click(); URL.revokeObjectURL(url);
+        })
+        document.getElementById('import').addEventListener('click', () => {
+            const f = document.createElement('input'); f.type = 'file'; f.accept = 'application/json';
+            f.onchange = () => {
+                const file = f.files[0]; const fr = new FileReader(); fr.onload = () => { try { items = JSON.parse(fr.result); save(); render(); } catch (e) { alert('ملف خاطئ') } };
+                fr.readAsText(file);
+            }
+            f.click();
+        })
+        document.getElementById('clear').addEventListener('click', () => { if (confirm('هل تريد مسح كل العناصر؟')) { items = []; save(); render(); } })
+
+        // sample items
+        document.getElementById('addSample').addEventListener('click', () => {
+            const samples = [
+                { title: 'صالون مودرن', image: 'https://images.unsplash.com/photo-1549187774-b4e9b0445b70?q=80&w=800&auto=format&fit=crop&crop=entropy', note: 'خشب فاتح + أزرق غامق', tags: ['مودرن', 'خشب'] },
+                { title: 'مطبخ مفتوح', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop&crop=entropy', note: 'أسطح رخامية، ألوان حيادية', tags: ['مطبخ', 'مودرن'] },
+                { title: 'زاوية قراءة', image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop&crop=entropy', note: 'إضاءة دافئة، كرسي بذراع', tags: ['راحة', 'إضاءة'] }
+            ];
+            items = samples.concat(items); save(); render();
+        })
+
+        // initial render
+        render();
+    </script>
+
+    <h10>
+        صنع من طرف
+    </h10>
+    <h19>
+        محد الطيابي
+    </h19>
+
+
+</body>
+
+</html>
